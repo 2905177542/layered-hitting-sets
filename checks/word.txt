@@ -1,0 +1,3 @@
+{ words: 16380, pairs: 180228, guardValues: 156 }
+{ worstA: 2, worstB: 1, instances: 48 }
+Alternating n=12,L=3 needs 4 probes. All checks passed.

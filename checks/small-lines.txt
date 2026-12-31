@@ -1,0 +1,6 @@
+{ n: 1, irredundantFamilies: 2 }
+{ n: 2, irredundantFamilies: 5 }
+{ n: 3, irredundantFamilies: 14 }
+{ n: 4, irredundantFamilies: 41 }
+{ patterns: 57160, all: 2231282, residual: 135854 }
+All structural checks passed.

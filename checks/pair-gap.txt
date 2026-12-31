@@ -1,0 +1,4 @@
+{"d":2,"signatures":57,"maps":15,"injective":7,"combinations":855,"improvedBySharing":0,"hist":{"0":53,"1":4}}
+{"d":3,"signatures":497,"maps":203,"injective":87,"combinations":100891,"improvedBySharing":18,"hist":{"0":395,"1":102}}
+{"d":4,"signatures":4065,"maps":4140,"injective":1657,"combinations":16829100,"improvedBySharing":228,"hist":{"0":2705,"1":1336,"2":24}}
+All checks passed.

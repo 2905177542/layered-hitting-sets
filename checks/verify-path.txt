@@ -1,0 +1,7 @@
+1 T, optimal gap -> attained maximum (separate, shift by 1, identical) [{"0->0":3},{"0->0":3},{"0->0":3}]
+2 T, optimal gap -> attained maximum (separate, shift by 1, identical) [{"0->0":9},{"0->0":9},{"0->0":9}]
+3 T, optimal gap -> attained maximum (separate, shift by 1, identical) [{"0->0":23,"1->1":4},{"0->0":23,"1->1":4},{"0->0":23,"1->0":4}]
+4 T, optimal gap -> attained maximum (separate, shift by 1, identical) [{"0->0":51,"1->1":30},{"0->0":51,"1->1":30},{"0->0":51,"1->0":30}]
+{ layouts: 120, cases: 254250 }
+{ U: [ 21, 42 ], W: 6, B: 4, gap: 2 }
+{ U: [ 7, 56 ], W: 4, B: 4, gap: 0 }

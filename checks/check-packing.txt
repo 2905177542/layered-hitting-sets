@@ -1,0 +1,32 @@
+{ n: 1, d: 2, layouts: 3, distinctImageMaxima: { '0': 6 } }
+{ n: 2, d: 2, layouts: 9, distinctImageMaxima: { '0': 9 } }
+{ n: 3, d: 2, layouts: 27, distinctImageMaxima: { '0': 23, '1': 4 } }
+{ n: 4, d: 2, layouts: 81, distinctImageMaxima: { '0': 51, '1': 30 } }
+{ n: 1, d: 3, layouts: 7, distinctImageMaxima: { '0': 14 } }
+{ n: 2, d: 3, layouts: 49, distinctImageMaxima: { '0': 49 } }
+{
+  n: 3,
+  d: 3,
+  layouts: 343,
+  distinctImageMaxima: { '0': 259, '1': 84 }
+}
+{
+  n: 4,
+  d: 3,
+  layouts: 2401,
+  distinctImageMaxima: { '0': 1069, '1': 1332 }
+}
+{ n: 1, d: 4, layouts: 15, distinctImageMaxima: { '0': 30 } }
+{ n: 2, d: 4, layouts: 225, distinctImageMaxima: { '0': 225 } }
+{
+  n: 3,
+  d: 4,
+  layouts: 3375,
+  distinctImageMaxima: { '0': 2243, '1': 1108, '2': 24 }
+}
+{ tests: 8350686, patterns: 6535, constructions: 3008 }
+{ sixRowsThreeLayers: 117649, nonemptyPackingsChecked: 110886 }
+{ fourLayerCounterexample: { W: 6, B: 4, M: 1 } }
+{ example: '3.2', label: 'distinct', W: 3, B: 3 }
+{ example: '3.2', label: 'shared', W: 3, B: 2 }
+All checks passed.

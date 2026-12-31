@@ -1,0 +1,19 @@
+n = 1 maxima for L=1..n 1
+n = 2 maxima for L=1..n 2 2
+n = 3 maxima for L=1..n 3 3 2
+n = 4 maxima for L=1..n 4 4 3 2
+n = 5 maxima for L=1..n 5 5 4 3 2
+n = 6 maxima for L=1..n 6 6 4 4 3 2
+n = 7 maxima for L=1..n 7 7 5 4 4 3 2
+n = 8 maxima for L=1..n 8 8 6 4 4 4 3 2
+n = 9 maxima for L=1..n 9 9 7 5 4 4 4 3 2
+n = 10 maxima for L=1..n 10 10 8 6 4 4 4 4 3 2
+n = 11 maxima for L=1..n 11 11 9 7 5 4 4 4 4 3 2
+n = 12 maxima for L=1..n 12 12 10 8 6 4 4 4 4 4 3 2
+n = 13 maxima for L=1..n 13 13 11 8 7 5 4 4 4 4 4 3 2
+n = 14 maxima for L=1..n 14 14 12 9 8 6 4 4 4 4 4 4 3 2
+n = 15 maxima for L=1..n 15 15 13 10 8 7 5 4 4 4 4 4 4 3 2
+n = 16 maxima for L=1..n 16 16 14 11 8 8 6 4 4 4 4 4 4 4 3 2
+{ strings: 262140, tests: 3932164, tiny: 7172, params: 136 }
+{ constructedWithEndpointParity: 56882 }
+All checks passed.

@@ -1,0 +1,10 @@
+{"m":4,"d":3,"count":1260,"positive":424,"ge2":192,"full":192,"max":2}
+{"m":4,"d":4,"count":14400,"positive":4532,"ge2":2312,"full":152,"max":4}
+{"m":4,"d":5,"count":139500,"positive":42798,"ge2":23870,"full":3430,"max":4}
+{"m":5,"d":3,"count":1620,"positive":444,"ge2":264,"full":264,"max":2}
+{"m":5,"d":4,"count":18024,"positive":4224,"ge2":2736,"full":432,"max":4}
+{"m":5,"d":5,"count":168660,"positive":36464,"ge2":26488,"full":8015,"max":4}
+{"m":6,"d":3,"count":1620,"positive":432,"ge2":288,"full":248,"max":3}
+{"m":6,"d":4,"count":18024,"positive":4120,"ge2":2976,"full":240,"max":6}
+{"m":6,"d":5,"count":168660,"positive":35816,"ge2":27968,"full":4015,"max":6}
+All checks passed.

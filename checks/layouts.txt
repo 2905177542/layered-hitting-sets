@@ -1,0 +1,4 @@
+{"A":{"gaps":[[1,3,[1,2]]],"Delta2":2,"combinations":86940,"distinctTraceFamilies":8},"B":{"gaps":[[1,3,[1,2]]],"Delta2":1,"combinations":86940,"distinctTraceFamilies":12}}
+{"C":{"gaps":[[1,3,[1]],[1,4,[1,4]],[1,5,[4]],[2,4,[3,4]],[2,5,[2,4]],[3,5,[2]]],"Delta2":1,"combinations":496800,"distinctTraceFamilies":88},"threeObjectExample":{"W":8,"B":6,"gap":2}}
+All checks passed.
+{"fourRows":{"D":{"gaps":[[1,3,[3,4]],[1,4,[3,4]]],"Delta2":2,"combinations":227700,"distinctTraceFamilies":36},"E":{"gaps":[[1,3,[3,4]],[1,4,[3,4]]],"Delta2":1,"combinations":227700,"distinctTraceFamilies":23}}}

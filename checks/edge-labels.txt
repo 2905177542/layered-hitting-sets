@@ -1,0 +1,9 @@
+{"throughOrder":1,"families":2,"tests":0,"edges":0}
+{"throughOrder":2,"families":7,"tests":0,"edges":0}
+{"throughOrder":3,"families":21,"tests":8,"edges":1}
+{"throughOrder":4,"families":62,"tests":120,"edges":14}
+{"throughOrder":5,"families":184,"tests":1208,"edges":134}
+{"throughOrder":6,"families":549,"tests":10296,"edges":1104}
+{"throughOrder":7,"families":1643,"tests":80312,"edges":8419}
+{"throughOrder":8,"families":4924,"tests":593592,"edges":61270}
+All label identities passed.

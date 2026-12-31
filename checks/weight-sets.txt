@@ -1,0 +1,36 @@
+All two-layer, three-object systems: 16384 violations: 3748
+{ A: [ 0, 1 ], costVectors: 64, found: 3556, missed: 192 }
+{ A: [ 1, 2 ], costVectors: 64, found: 3244, missed: 504 }
+{ A: [ 0, 1, 2 ], costVectors: 729, found: 3748, missed: 0 }
+{ A: [ 0, 1000, 1001 ], costVectors: 729, found: 3748, missed: 0 }
+{ A: [ 0, 1, 1000 ], costVectors: 729, found: 3748, missed: 0 }
+{ A: [ 1, 8, 17 ], costVectors: 729, found: 3748, missed: 0 }
+{"h":1,"A":[0,1],"usedWeightVectors":64,"hit":0,"peak":0,"observed":null}
+{"h":1,"A":[1,100],"usedWeightVectors":64,"hit":0,"peak":0,"observed":null}
+{"h":1,"A":[0,1,2],"usedWeightVectors":729,"hit":4,"peak":1,"observed":[5,4]}
+{"h":1,"A":[0,1000,1001],"usedWeightVectors":729,"hit":4,"peak":1,"observed":[4001,4000]}
+{"h":1,"A":[1,2,3],"usedWeightVectors":729,"hit":0,"peak":0,"observed":null}
+{"h":1,"A":[1,3,7],"usedWeightVectors":729,"hit":9,"peak":2,"observed":[16,14]}
+{"h":1,"A":[1,8,17],"usedWeightVectors":729,"hit":9,"peak":7,"observed":[41,34]}
+{"h":2,"A":[0,1],"usedWeightVectors":128,"hit":0,"peak":0,"observed":null}
+{"h":2,"A":[1,100],"usedWeightVectors":128,"hit":0,"peak":0,"observed":null}
+{"h":2,"A":[0,1,2],"usedWeightVectors":2187,"hit":4,"peak":1,"observed":[5,4]}
+{"h":2,"A":[0,1000,1001],"usedWeightVectors":2187,"hit":4,"peak":1,"observed":[4001,4000]}
+{"h":2,"A":[1,2,3],"usedWeightVectors":2187,"hit":0,"peak":0,"observed":null}
+{"h":2,"A":[1,3,7],"usedWeightVectors":2187,"hit":9,"peak":1,"observed":[12,11]}
+{"h":2,"A":[1,8,17],"usedWeightVectors":2187,"hit":9,"peak":6,"observed":[41,35]}
+{"h":3,"A":[0,1],"usedWeightVectors":256,"hit":0,"peak":0,"observed":null}
+{"h":3,"A":[1,100],"usedWeightVectors":256,"hit":0,"peak":0,"observed":null}
+{"h":3,"A":[0,1,2],"usedWeightVectors":6561,"hit":4,"peak":1,"observed":[5,4]}
+{"h":3,"A":[0,1000,1001],"usedWeightVectors":6561,"hit":4,"peak":1,"observed":[4001,4000]}
+{"h":3,"A":[1,2,3],"usedWeightVectors":6561,"hit":0,"peak":0,"observed":null}
+{"h":3,"A":[1,3,7],"usedWeightVectors":6561,"hit":0,"peak":0,"observed":null}
+{"h":3,"A":[1,8,17],"usedWeightVectors":6561,"hit":9,"peak":5,"observed":[41,36]}
+{"h":4,"A":[0,1],"usedWeightVectors":512,"hit":0,"peak":0,"observed":null}
+{"h":4,"A":[1,100],"usedWeightVectors":512,"hit":0,"peak":0,"observed":null}
+{"h":4,"A":[0,1,2],"usedWeightVectors":19683,"hit":4,"peak":1,"observed":[5,4]}
+{"h":4,"A":[0,1000,1001],"usedWeightVectors":19683,"hit":4,"peak":1,"observed":[4001,4000]}
+{"h":4,"A":[1,2,3],"usedWeightVectors":19683,"hit":0,"peak":0,"observed":null}
+{"h":4,"A":[1,3,7],"usedWeightVectors":19683,"hit":0,"peak":0,"observed":null}
+{"h":4,"A":[1,8,17],"usedWeightVectors":19683,"hit":9,"peak":4,"observed":[41,37]}
+Four-object example W,B: [ 5, 4 ] All checks passed.

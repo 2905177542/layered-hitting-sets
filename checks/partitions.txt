@@ -1,0 +1,5 @@
+{"n":3,"d":2,"m":3,"onlyIntervals":false,"layouts":27,"families":84,"partitions":203,"cases":460404,"compressedSignatures":426,"BdiffersFromPhysical":1494,"tightUpperLayouts":null,"sharingIncreasesBestGap":null}
+{"n":4,"d":2,"m":3,"onlyIntervals":true,"layouts":81,"families":220,"partitions":203,"cases":3617460,"compressedSignatures":1236,"BdiffersFromPhysical":7604,"tightUpperLayouts":81,"sharingIncreasesBestGap":0}
+{"n":4,"d":3,"m":2,"onlyIntervals":true,"layouts":2401,"families":55,"partitions":203,"cases":26807165,"compressedSignatures":448,"BdiffersFromPhysical":26190,"tightUpperLayouts":2401,"sharingIncreasesBestGap":180}
+{"n":3,"d":4,"m":2,"onlyIntervals":true,"layouts":3375,"families":21,"partitions":4140,"cases":293422500,"compressedSignatures":3840,"BdiffersFromPhysical":210624,"tightUpperLayouts":2287,"sharingIncreasesBestGap":228}
+All checks passed.
