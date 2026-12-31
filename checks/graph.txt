@@ -1,0 +1,1 @@
+{ graphs: 27476, patterns: 1732998, bad: 1476146, disagreements: 0 }
