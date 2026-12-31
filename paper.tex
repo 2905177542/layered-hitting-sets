@@ -1,0 +1,437 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.1cm]{geometry}
+\usepackage{amsmath,amsthm,amsfonts,amssymb,amscd,cite,graphicx}
+
+\usepackage{titlesec}
+\titleformat{\section}
+{\normalfont\fontsize{12}{15}\bfseries}{\thesection}{1em.}{}
+
+\usepackage[labelfont=bf]{caption}
+\counterwithin{figure}{section}
+\counterwithin{table}{section}
+
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{corollary}{Corollary}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{remark}{Remark}[section]
+\newtheorem{example}{Example}[section]
+\newtheorem{counterexample}{Counter Example}[section]
+\newtheorem{observation}{Observation}[section]
+
+\renewcommand{\thefootnote}{\fnsymbol{footnote}}
+\allowdisplaybreaks[4]
+
+\let\oldbibliography\thebibliography
+\renewcommand{\thebibliography}[1]{%
+  \oldbibliography{#1}%
+  \setlength{\itemsep}{-2pt}%
+}
+
+\baselineskip=1.20in
+
+% Standalone discussion draft. No external figures or bibliography database.
+\newcommand{\AuthorName}{Kai Zhang}
+\newcommand{\gap}{\Delta}
+\newcommand{\Toll}{\operatorname{Toll}}
+\begin{document}
+
+\baselineskip=0.20in
+
+% Keep folios inside the sheet without changing the text area.
+\setlength{\footskip}{17pt}
+\ifdefined\XeTeXversion
+  \special{pdf:docinfo << /Author (\AuthorName) /Title (Singleton witnesses and interval packings in layered hitting sets) /Subject (AI-assisted research draft, not peer reviewed) >>}
+\else
+  \ifdefined\pdfinfo
+    \pdfinfo{/Author (\AuthorName) /Title (Singleton witnesses and interval packings in layered hitting sets) /Subject (AI-assisted research draft, not peer reviewed)}
+  \fi
+\fi
+\noindent\makebox[\textwidth]{\footnotesize\textbf{COMBINATORICS}\hfill\textit{Working paper}\quad v1}\par
+\smallskip\hrule
+\vskip24pt
+\noindent{\large\bf Singleton witnesses and interval packings in layered hitting sets}\par\medskip
+\noindent Shared by \AuthorName\quad $\cdot$\quad \textit{Independent Researcher}\par
+\smallskip\noindent{\footnotesize AI-assisted mathematical draft for discussion. No independent human verification or external peer review is claimed.\par}\medskip
+
+\setcounter{page}{1} \thispagestyle{empty}
+\baselineskip=0.20in
+\normalsize
+
+\begin{abstract}
+\noindent
+We compare the worst minimum hitting cost in a layered test system with the largest cost certified by singleton tests. We give a sharp bound in terms of omission counts. For interval supports, packing determines the maximum gap for two or three layers. For two objects, the maximum gap over all maps is the least of three layer counts. With four layers, even the witnessing layers of every gap interval and the observation counts per row and per layer together need not determine the optimum. We characterize which weights suffice to test universal equality and when connected supports guarantee equality. An application gives exact comparison counts for detecting local shifts of a word.
+\\[2mm]
+{\bf Keywords:} hitting set; interval packing; induced matching; anti-exchange property; graph convexity.\\[2mm]
+{\bf 2020 Mathematics Subject Classification:} 05C65, 05C70, 05C69.
+\end{abstract}
+
+\baselineskip=0.20in
+\section{Introduction}\label{intro}
+
+How far can counting positions certified by singleton tests underestimate the worst hitting cost? Sharing positions across layers can increase this gap even though it never increases the hitting cost.
+
+Let $T$ be a finite nonempty set of tests and $X$ a finite set of objects. Test $t$ has row $E_t\subseteq X$. The support of $x$ is $I_x=\{t\in T:x\in E_t\}$. We discard objects of empty support. For $i\in\{1,\ldots,d\}$ with $d\ge 2$, layer $i$ observes $J_i\subseteq T$, where $\bigcup_iJ_i=T$. Write $U_i=T\setminus J_i$ and $k_i=|U_i|$. We call $\mathcal J=(J_1,\ldots,J_d)$ the observation pattern. Each layer has a map $f_i:X\to V$ into a common finite set of positions. Images may coincide both within and across layers.
+
+For an active set $D\subseteq X$, write $R_t(D)=E_t\cap D$. A set $H\subseteq V$ is feasible for $D$ if
+\[
+ H\cap f_i(R_t(D))\ne\varnothing
+ \qquad\text{for every }i\text{ and every }t\in J_i\text{ with }R_t(D)\ne\varnothing .
+\]
+Let $\tau(D)$ denote its minimum size. A row is \emph{private} to $x$ on $D$ if $R_t(D)=\{x\}$. Write
+\[
+ P_i(D)=\{x:\text{some }t\in J_i\text{ is private to }x\text{ on }D\},\qquad
+ F(D)=\bigcup_i f_i(P_i(D)).
+\]
+Privacy is tested before mapping. Every feasible set contains $F(D)$. Our parameters are
+\begin{equation}\label{eq:wb}
+ W=\max_{D\subseteq X}\tau(D), \qquad B=\max_{D\subseteq X}|F(D)|.
+\end{equation}
+Both maxima are over all activations, taken separately. Even when $W=B$, a given activation need not have $\tau(D)=|F(D)|$. For one common two-object row and identical injective maps, both maxima are one. Activating both objects costs one but gives no singleton witness.
+
+\begin{example}\label{ex:pair}
+Consider the rows $\{a\},\{a,b\},\{b\}$ in this order. One layer sees all rows and the other sees only the middle row. Use four distinct positions. When both objects are active, the first layer forces its two positions and the second layer needs one of its two positions. A single active object forces two positions. Thus $W=3$ and $B=2$.
+\end{example}
+
+\begin{example}\label{ex:shared}
+Take $J_1=\{1,2\}$, $J_2=\{2,3\}$ and $J_3=\{2\}$ with supports $I_a=[1,2]$ and $I_b=[2,3]$. With six distinct positions, activating both objects costs three and activating either alone forces three. Thus $W=B=3$. Identify the first two layers' images of $a$, and likewise of $b$. Both objects together still cost three but force only two. Either alone now forces two, so $W-B=1$.
+\end{example}
+
+Section~\ref{budget} gives a sharp bound for prescribed omission counts. Section~\ref{line} studies fixed observation patterns. It gives a packing bound, an exact two-object formula and examples where the labels on all gap intervals lose information. We then study testing weights, connected supports and shifts of words.
+
+\newpage
+\section{A sharp bound for prescribed omission counts}\label{budget}
+
+Call $Q\subseteq X$ \emph{irredundant} if each $x\in Q$ has a private row on $Q$. Given $D$, choose an inclusion-minimal $Q\subseteq D$ meeting all rows met by $D$. Then $Q$ is irredundant. A feasible set for $Q$ works for $D$, and a private row on $D$ keeps its owner on $Q$. Consequently both maxima in (\ref{eq:wb}) can be restricted to irredundant sets. This also holds for any inclusion-monotone cost on sets of positions.
+
+Pairing each object with a private row gives an induced matching in the incidence graph and conversely \cite[Section~3.7]{Vatshelle}. With a single layer and distinct positions both maxima equal the induced matching number. For interval supports the incidence graph is convex bipartite \cite{Klemz}. Private rows also witness incompressibility in union-closed families \cite[Section~2.3]{Choi}. For distinct positions in one layer, restricting to active columns and declaring all nonempty rows positive gives the smallest satisfying set and definite defectives of group testing \cite[Sections~2.2 and 2.4]{Aldridge}. Here each maximization uses one activation across all layers.
+
+\begin{theorem}\label{thm:count}
+For unit costs,
+\begin{equation}\label{eq:count}
+ 0\le W-B\le\sum_{i=1}^{d}\left\lfloor\frac{(d-1)k_i}{d}\right\rfloor.
+\end{equation}
+For any nonnegative integers $k_1,\ldots,k_d$, the upper bound is attained for some finite $T,X,V$, rows and observation pattern with those counts, even with distinct positions for all layer-object pairs.
+\end{theorem}
+\begin{proof}
+Fix an irredundant $Q$. Put $X_i=Q\setminus P_i(Q)$ and $m_i=|X_i|$. Each member of $X_i$ has a private row in $U_i$, and these rows are distinct. Hence $m_i\le k_i$. Call the following nonempty traces the residual demands of layer $i$:
+\[
+ \mathcal R_i=\{R_t(Q):t\in J_i,\ \varnothing\ne R_t(Q)\subseteq X_i\}.
+\]
+Choose an inclusion-minimal transversal $C_i\subseteq X_i$ of $\mathcal R_i$, taking $C_i=\varnothing$ when the family is empty. Write $c_i=|C_i|$. Every observed nonempty trace outside $\mathcal R_i$ contains an object of $P_i(Q)$. Thus $H=F(Q)\cup\bigcup_i f_i(C_i)$ is feasible for $Q$.
+
+Choose any set $A$ of layers. Delete $Z=\bigcup_{i\in A}(X_i\setminus C_i)$ from $Q$ to obtain $Q'$. Surviving objects keep their private rows. For $i\in A$, every survivor $x\in C_i$ now has a private row in $J_i$. Indeed, some member of $\mathcal R_i$ meets $C_i$ only at $x$ by minimality, and its other members were deleted. Deletions made for other layers do not affect this argument for a survivor.
+
+Each deleted object contributes at most $d-1$ positions to $H$, since in some layer it belongs to neither $P_i(Q)$ nor $C_i$. Among survivors, only contributions from $C_i$ for $i\notin A$ can lie outside $F(Q')$. Charging a position twice only increases the estimate. We obtain
+\[
+ \tau(Q)\le |H|\le B+\sum_{i\notin A}c_i+(d-1)\sum_{i\in A}(m_i-c_i).
+\]
+Choose membership in $A$ separately for each layer. The integer $\min\{c_i,(d-1)(m_i-c_i)\}$ is at most $(d-1)m_i/d$, the value at the intersection of the two lines. Rounding down and maximizing over $Q$ gives (\ref{eq:count}).
+
+For sharpness, give each $i$ a separate set of $k_i$ objects. Split it into blocks of size $d$ and possibly one smaller block. Within a block of size $b$, every layer sees all pairs, and all layers except $i$ also see all singletons. Use distinct positions. With the entire block active the cost is $(d-1)b+b-1$, since all but at most one object must be chosen to hit the pairs in layer $i$. Exactly $(d-1)b$ positions have singleton witnesses. Every proper subset costs at most $d(b-1)\le(d-1)b$. Thus the gap is $b-1$, also for $b=1$. The two maxima add across disjoint blocks because both feasibility and activation separate. The sum of the gaps for layer $i$ is $\lfloor(d-1)k_i/d\rfloor$. If all $k_i$ vanish, one common singleton row suffices.
+\end{proof}
+
+\section{Fixed observation patterns on a line}\label{line}
+
+Order $T=\{1,\ldots,n\}$ and require each $I_x$ to be an integer interval. Fix $\mathcal J$. We call $[p,r]$ a \emph{gap interval} if for some layer $i$
+\[
+ p,r\in U_i,\qquad p<t<r\ \text{for some }t\in J_i .
+\]
+Let $M$ be the maximum number of pairwise disjoint gap intervals. Intervals sharing an endpoint are not disjoint. For an integer $m\ge 0$, define
+\[
+ M_m=\min\{M,\lfloor m/2\rfloor\},\qquad
+ \ell=\max_{t\in T}|\{i:t\in U_i\}|,\qquad
+ \gap_m(\mathcal J)=\max_{|X|\le m,\ (I_x),\ (f_i)}(W-B).
+\]
+The maximum ranges over interval supports and all position maps, with the finite target set allowed to vary. The maximum exists since the gap is a nonnegative integer at most $dm$.
+
+\begin{theorem}\label{thm:path}
+For every observation pattern on a line,
+\begin{equation}\label{eq:path}
+ M_m\le \gap_m(\mathcal J)\le \min\{\ell,\lfloor d/2\rfloor\}\,M_m .
+\end{equation}
+In particular, $\gap_m(\mathcal J)=M_m$ for two or three layers, and for any number of layers if the $U_i$ are pairwise disjoint. The factor $\lfloor d/2\rfloor$ is best possible for every $d\ge2$.
+\end{theorem}
+
+\begin{proof}
+Choose an irredundant $Q$ attaining $W$. For each $x\in Q$ fix a private row $p_x$, and order $Q$ by these rows. Every residual demand in the proof of Theorem~\ref{thm:count} contains at least two objects, since a singleton would be private in its own layer.
+
+Suppose that $R_t(Q)$ is residual in layer $i$. Then $p_x\in U_i$ for every $x\in R_t(Q)$. At most one such $p_x$ lies on each side of $t$. If two lay on the same side, the interval from the more distant point to $t$ would contain the nearer private row. Thus $R_t(Q)=\{x,y\}$ with $p_x<t<p_y$ after relabeling. No third private row lies strictly between $p_x$ and $p_y$, since $I_x\cup I_y$ contains the entire interval. In particular, $x$ and $y$ are consecutive and $[p_x,p_y]$ is a gap interval.
+
+Make a simple graph $L$ on $Q$ by joining the two objects of each residual demand, retaining on each edge the set of layers in which it occurs. All layers thus use edges of a single path in private-row order.
+
+In each path component take the second, fourth and all further even-numbered vertices, counting from one end. Their union $C$ is an independent vertex cover of $L$. Its size equals the size of the matching obtained by pairing the first two, the next two, and so on in each component. These matching edges span disjoint gap intervals, so $|C|\le M_m$.
+
+For $x\in C$, let $b_x$ count the layers in which $x$ has a private row, and let $s_x$ count the distinct layers labeling edges incident with $x$. The two sets of layers are disjoint, so $b_x+s_x\le d$. Each layer counted by $s_x$ misses $p_x$, giving $s_x\le\ell$.
+
+Delete from $Q$ just those $x\in C$ for which $b_x<s_x$, and denote the remaining set by $Q'$. Start with $F(Q')$. For every deleted $x$, restore its original private positions at cost at most $b_x$. For each retained $x\in C$, add its position in every layer labeling one of its incident edges at cost at most $s_x$. This hits every demand on the original $Q$. Indeed all old private positions are present. Each residual edge has exactly one endpoint in $C$. If that endpoint was deleted, its neighbor survived and is now the sole object of the corresponding row on $Q'$. Otherwise the edge is hit by the added position of its endpoint in $C$. Hence
+\[
+ W=\tau(Q)\le |F(Q')|+\sum_{x\in C}\min\{b_x,s_x\}
+ \le B+\min\{\ell,\lfloor d/2\rfloor\}M_m .
+\]
+
+Conversely, take $M_m$ disjoint gap intervals. For each $[p,r]$ choose a witnessing layer $i$ and two objects $a,b$ with supports $[p,r-1]$ and $[p+1,r]$. In layer $i$ assign them distinct positions $a',b'$. In all other layers assign them the same fixed pair $a'',b''$, disjoint from the first pair. Use fresh positions for each interval. With both objects active, the two endpoints force $a''$ and $b''$ since every row is observed somewhere. Layer $i$ observes an interior row and requires one of $a',b'$ without forcing either. A single active object forces exactly two positions. The block has $W=3$ and $B=2$. Summing the blocks proves the lower bound. In particular, this construction uses maps that are injective within each layer.
+
+For sharpness, take three tests and supports $[1,2]$ and $[2,3]$. Let $q$ layers see only test 2, and let the other $d-q$ layers see all three tests, where $1\le q\le \lfloor d/2\rfloor$. Give all layer-object pairs distinct positions. Both objects together cost $2d-q$ and force $2(d-q)$ positions. Either object alone costs and forces $d\le 2(d-q)$. Thus $M=1$ and $W-B=q$. Taking $m=2$ and $q=\lfloor d/2\rfloor$ proves the claim.
+\end{proof}
+
+The multiplicity bound used above is also known for minimal open interval covers \cite[Lemma~2.6]{Carriere}. To recover the discrete case, intersect $(u-1/4,v+1/4)$ with the set of covered integers for each support $[u,v]$.
+
+\begin{example}\label{ex:patterns}
+The first failure of the unscaled formula occurs at four layers. With $d=4$ and $q=2$ in the sharpness construction, $M=1$ but $W=6$ and $B=4$. For two layers, the following example holds the omission counts and the objects fixed. Use supports $[1,2],[2,3],[4,5],[5,6]$ and eight distinct positions.
+\begin{center}
+\begin{tabular}{ccccc}
+\hline
+$U_1$ & $U_2$ & Bound in (\ref{eq:count}) & $M$ & $(W,B)$\\
+\hline
+$\{1,2,3\}$ & $\{4,5,6\}$ & 2 & 0 & $(4,4)$\\
+$\{1,3,5\}$ & $\{2,4,6\}$ & 2 & 2 & $(6,4)$\\
+\hline
+\end{tabular}
+\end{center}
+In the first pattern each block is seen in full by one layer only. In the second pattern, on each of $[1,3]$ and $[4,6]$ one layer sees the endpoints and the other sees the middle. The costs are those of Example~\ref{ex:pair}.
+\end{example}
+
+For the pattern in Example~\ref{ex:shared}, every interval family with distinct images for all layer-object pairs has zero gap. In an irredundant $Q$ attaining $W$, a residual demand must have private endpoints 1 and 3 with row 2 between them. This forces exactly the two supports of the example, so $W=3\le B$. Without a residual demand, $F(Q)$ suffices.
+
+\begin{remark}\label{rem:greedy}
+Shrink each interval of an optimal packing to one joining successive runs of a missing set, from the last point of one run to the first of the next. This preserves disjointness and cardinality. Exchanging the first of the resulting intervals for a first-finishing one leaves room for all later choices. Scan by right endpoint $r$. For each layer missing $r$, take its previous miss $p$, if any. Select $[p,r]$ if $r-p\ge2$ and $p$ exceeds the last selected endpoint (initially zero). Always update the previous miss. With the missing layers listed by row the scan takes $O(n+d+\sum_i k_i)$ time. By Gallai's theorem \cite{Gyarfas}, $M$ is also the minimum number of points meeting all gap intervals.
+\end{remark}
+
+For disjoint $U_i$, color missed rows by the missing layer and give all other rows distinct fresh colors. Gap intervals span forbidden triples of convex recoloring \cite{Moran}. In $112211$, the triples $(1,3,5)$ and $(2,4,6)$ are disjoint but all such spans contain position 3. Thus two recolorings are needed while $M=1$.
+
+\medskip\noindent\textbf{Two objects.} For $S\subseteq T$ write $\mathcal L(S)=\{i:J_i\cap S\ne\varnothing\}$. Supports may now be arbitrary.
+
+\begin{proposition}\label{prop:pair}
+Fix the observation pattern and two objects $x,y$ with supports $A,B_0$. Put
+\[
+ P=\mathcal L(A\setminus B_0),\qquad R=\mathcal L(B_0\setminus A),\qquad
+ K=\mathcal L(A\cap B_0)\setminus(P\cup R).
+\]
+Write $p=|P|$, $q=|R|$ and $k=|K|$. The maximum of $W-B$ over all maps to finite position sets is $\min\{p,q,k\}$. The maximum is attained by maps injective within each layer.
+\end{proposition}
+
+\begin{proof}
+If $W>B$, then $W=\tau(\{x,y\})$, since each single activation costs exactly its witness count. With both active, $F(\{x,y\})$ hits every demand except possibly those in $K$, requiring at most $k$ extra positions. Alternatively, start with $F(\{x\})$. It hits every demand involving $x$, leaving at most one position to add per layer in $R$. Starting with $F(\{y\})$ gives the bound $p$.
+
+If any count vanishes we are done. Otherwise give $x$ in $P$ and $y$ in $R$ a total of $p+q$ distinct positions, counting a layer in $P\cap R$ twice. Give each layer of $K$ its own fresh pair. For every remaining entry of either object reuse one of that object's positions from $P$ or $R$, respectively. The two image sets are disjoint. Both objects together cost $p+q+k$ and force $p+q$ positions. Each alone forces all its used positions, respectively $p+k$ and $q+k$. Hence
+\[
+ W-B=p+q+k-\max\{p+q,p+k,q+k\}=\min\{p,q,k\}.\qedhere
+\]
+\end{proof}
+
+The three sums are the nontrivial cut weights of a triangle with edge weights $p,q,k$, as in the unique coverage interpretation of cuts \cite[Section~2.3]{Demaine}. The position assignment realizes these counts simultaneously. With fixed maps the bound can be strict, as Example~\ref{ex:shared} shows with $p=q=k=1$.
+
+For intervals a positive gap requires adjacent nonempty blocks $A\setminus B_0,A\cap B_0,B_0\setminus A$ up to reversal. Conversely the unions of neighboring blocks realize any such triple in a subinterval. Hence $\gap_2$ is the maximum score $\min\{p,q,k\}$ over triples, or zero if none exist.
+
+\begin{corollary}\label{cor:four}
+For interval supports on at most four tests, $\gap_m=\gap_2$ for every $m\ge2$.
+\end{corollary}
+\begin{proof}
+Take an irredundant $Q$ attaining $W$. Restricting to $Q$ preserves $W$ and cannot increase $B$. Thus only $|Q|\ge3$ with a residual demand needs consideration. Three private rows and a joint row exhaust the four tests. The two private rows of the objects in the joint row flank it immediately, since no other private row can intervene. For this triple, the joint row gives the only residual edge, with $k$ labels. Taking either endpoint as the cover in the proof of Theorem~\ref{thm:path} bounds the gap by both $\min\{p,k\}$ and $\min\{q,k\}$. The reverse bound follows by allowing two objects.
+\end{proof}
+
+\begin{example}\label{ex:labels}
+List the observing layers at each test, writing $134$ for $\{1,3,4\}$, etc. Compare $(12,134,1,2)$ with $(12,234,1,1)$. Both have row sums $(2,3,1,1)$ and layer omission counts $(1,2,3,3)$. The only gap intervals are $[1,3]$ and $[1,4]$, both witnessed precisely by layers 3 and 4. In the first pattern $\{1\},\{2\},\{3,4\}$ score two, attaining (\ref{eq:path}). In the second a score of two would require both witnesses, placing test 2 in the middle block and leaving only layer 1 on the right. The first three tests score one. Thus even the labeled intervals and both margins do not determine $\gap_2$.
+\end{example}
+
+\begin{example}\label{ex:five}
+For $(23,1,34,2,13)$ a score of two requires identical two-element layer sets on both sides, leaving two layers for $K$. Adjacent rows see at least three layers between them, and the three rows with two layers are distinct. The first three rows score one, so $\gap_2=1$. Give $x,y,z$ supports $[1,2],[2,4],[4,5]$ and distinct positions. All three together force six positions and need two more. The pairs $xy,xz,yz$ force $5,6,5$ and one object forces at most four. Hence $W\ge8$, $B=6$ and $\gap_3=2$ by (\ref{eq:path}), since $M=1$. Even scoring disjoint triples separately cannot give this value.
+\end{example}
+
+\section{Which weights detect failure of equality?}\label{weights}
+
+For an inclusion-monotone cost $c:2^V\to[0,\infty)$ with $c(\varnothing)=0$, replace cardinality by $c$ to obtain $\tau_c,W_c,B_c$. Fix the rows and observation pattern. Equality $W_c=B_c$ for all maps, finite targets and costs is called \emph{universal equality}. The \emph{tagged maps} $f_i(x)=(i,x)$ give each layer-object pair its own position.
+
+\begin{proposition}\label{prop:criterion}
+Universal equality holds if and only if
+\begin{equation}\label{eq:criteria}
+ R_t(Q)\cap P_i(Q)\ne\varnothing
+ \quad\text{whenever }Q\text{ is irredundant},\quad t\in J_i,\quad R_t(Q)\ne\varnothing .
+\end{equation}
+It suffices to test the tagged maps with all additive weightings from $\{0,1,2\}$.
+\end{proposition}
+
+\begin{proof}
+Under (\ref{eq:criteria}), $F(Q)$ is feasible for every irredundant $Q$, so the reduction in Section~\ref{budget} gives universal equality.
+
+Suppose (\ref{eq:criteria}) fails. Fix a layer $i$ in which it fails, and choose an inclusion-minimal irredundant $Q$ exhibiting failure in that layer. Let $S=R_t(Q)$ be an offending trace. It has at least two objects. For $x\in S$, the set $Q\setminus\{x\}$ is still irredundant and now satisfies (\ref{eq:criteria}) in layer $i$. Thus some $y\in S\setminus\{x\}$ has a private row in $J_i$ after the deletion. It had none before, so this row had trace exactly $\{x,y\}$ on $Q$. Neither endpoint belongs to $P_i(Q)$. This reduces the offending trace to a pair, without reducing $Q$ to two objects.
+
+Write $q=|Q|$ and $N=d|X|$. Use the tagged maps and fix $0\le r<a<b$. For each $z\in Q$ give weight $b$ to one position $(j_z,z)$ where $z$ has a private row. Give weight $a$ to $(i,x)$ and $(i,y)$, and weight $r$ elsewhere. These assignments are disjoint. Activating $Q$ forces the $q$ heavy positions and requires a position of weight $a$. Any activation witnessing all heavy positions contains $Q$, so neither endpoint can gain a private row in layer $i$. Otherwise at most $q-1$ heavy positions are witnessed. Thus
+\begin{equation}\label{eq:certificate}
+ W_c\ge qb+a,\qquad
+ B_c\le \max\{qb,(q-1)b+2a\}+Nr,\qquad
+ W_c-B_c\ge\min\{a,b-a\}-Nr .
+\end{equation}
+In particular $(r,a,b)=(0,1,2)$ gives strict inequality.
+\end{proof}
+
+The pair reduction also follows from anti-exchange. Fix an irredundant $Q$ and a layer $i$. Write $S_z=I_z\cap J_i$, $U(A)=\bigcup_{z\in A}S_z$ and $\phi(A)=\{z\in Q:S_z\subseteq U(A)\}$. Then $\phi$ is a closure, $U(\phi(A))=U(A)$, and its extreme points on $A$ are precisely $P_i(A)$. Every subset of $Q$ is irredundant. Thus (\ref{eq:criteria}) on these subsets is equivalent to $\phi(A)=\phi(P_i(A))$ for every $A\subseteq Q$. By \cite[Corollary~3.6 and Theorem~4.5]{Kempner} this is equivalent to unique generation and to anti-exchange. A failure of anti-exchange gives distinct $x,y\notin\phi(A)$ with
+$S_x\setminus U(A)=S_y\setminus U(A)\ne\varnothing$.
+Any row in this difference gives an offending pair on $A\cup\{x,y\}$. Inequality (\ref{eq:certificate}) transfers this obstruction to the two maxima.
+
+Fix $d\ge2$. Call $\varnothing\ne\mathcal A\subseteq[0,\infty)$ \emph{sufficient} if, for every finite $d$-layer system, equality under every assignment of weights from $\mathcal A$ to tagged positions implies universal equality. Weights may repeat and need not exhaust $\mathcal A$.
+
+\begin{theorem}\label{thm:values}
+A set $\mathcal A$ is sufficient if and only if it contains two distinct positive numbers and satisfies at least one of the conditions $\inf\mathcal A=0$ and $\sup\mathcal A=+\infty$. In particular, a finite set is sufficient exactly when it contains zero and two distinct positive numbers.
+\end{theorem}
+
+\begin{proof}
+Consider the following condition on $\mathcal A$:
+\begin{equation}\label{eq:scale}
+ \text{for every integer }h\ge1\text{ there exist }r,a,b\in\mathcal A
+ \text{ such that }\quad hr<\min\{a,b-a\}.
+\end{equation}
+It implies sufficiency by (\ref{eq:certificate}) with $h=N$ whenever (\ref{eq:criteria}) fails.
+
+For necessity take $x,y,z$ and a disjoint set $U$ of $h\ge1$ objects. Use the following rows and leave any other layers empty.
+\[
+ \begin{array}{ll}
+ J_1: & \{x,y\}\cup U,\quad \{x,z\},\quad \{y,z\},\quad\{z\},\quad
+            \{u\}\ \ (u\in U),\\
+ J_2: & \{x\},\quad\{y\}.
+ \end{array}
+\]
+At $Q=\{x,y,z\}$ the first row violates (\ref{eq:criteria}). Otherwise $F(D)$ is feasible. The singleton of $z$, if active, hits both pairs containing it. If $z$ is absent those rows witness each active $x,y$. An active $u\in U$ hits the first row by its singleton. With none active, only $Q$ leaves this row unhit.
+
+If $\mathcal A$ is sufficient, some tagged weighting must give $W_c>B_c$. For $D\ne Q$, feasibility of $F(D)$ gives $\tau_c(D)\le B_c$, so only $Q$ can attain $W_c$. Write $\alpha,\beta,\gamma$ for the first-layer weights of $x,y,z$, $\sigma$ for the sum of the first-layer weights on $U$, and $s$ for the sum of the second-layer weights of $x,y$. Comparing $Q$ with the witnesses at $Q\cup U$ and $\{x,y\}\cup U$ gives
+\[
+ s+\gamma+\min\{\alpha,\beta\}=\tau_c(Q)=W_c>B_c
+ \ge s+\sigma+\max\{\gamma,\alpha+\beta\}.
+\]
+It follows that $\sigma<\min\{\alpha,\beta,\gamma-\max\{\alpha,\beta\}\}$.
+Let $r$ be the least weight on $U$ in the first layer, $a=\min\{\alpha,\beta\}$ and $b=\gamma$. Then $hr\le\sigma<\min\{a,b-a\}$, proving (\ref{eq:scale}).
+
+Finally, (\ref{eq:scale}) requires $r<a<b$ and cannot hold for all $h$ if $\mathcal A$ is bounded above and bounded away from zero. Conversely, if the infimum is zero, fix two positive values $a<b$ and take $r$ sufficiently small. If $\mathcal A$ is unbounded, choose any $r$, then $a>hr$ and $b>a+hr$ from $\mathcal A$.
+\end{proof}
+
+\begin{example}\label{ex:three}
+For $h=1$, this four-object system rules out every two-value set, even with positive values. Three weights suffice on the same system. Give $x,y$ weight one in both layers, $z$ weight two in the first layer and all other positions weight zero. Then $W_c=5$ and $B_c=4$. Even $\{0,1000,1001\}$ is sufficient.
+\end{example}
+
+\begin{remark}\label{rem:maps}
+The restriction to tagged maps matters. If we may vary the maps and count privacy before mapping, weights zero and one suffice. For a failure of (\ref{eq:criteria}), give the $q$ private positions in the proof of Proposition~\ref{prop:criterion} distinct images of weight one. Map the two offending entries to a single new position of weight one, and all other entries to a position of weight zero. Activating $Q$ costs at least $q+1$. Witnessing all $q$ private positions requires an activation containing $Q$, which prevents the merged position from having a singleton witness. Hence $B_c\le q$.
+\end{remark}
+
+\section{Connected supports and universal equality}\label{graph}
+
+Now fix a finite connected simple graph $G$ on $T$. A support is connected if it induces a connected subgraph of $G$.
+
+\begin{theorem}\label{thm:graph}
+For given $G$ and $\mathcal J$, the following are equivalent.
+\begin{enumerate}
+\item[\rm (i)] $W_c=B_c$ for every family of connected supports, all maps and all monotone costs as above.
+\item[\rm (ii)] $W=B$ for every two-object family of connected supports and all maps.
+\item[\rm (iii)] For each $i$, $t\in J_i$ and distinct $p,r\in U_i$, every $t$--$p$ path passes through $r$ or every $t$--$r$ path passes through $p$.
+\item[\rm (iv)] Whenever both $U_i$ and $J_i$ are nonempty, $G[U_i]$ is a path, possibly a single vertex. Each component of $G[J_i]$ has just one neighbor in $U_i$, an endpoint of this path.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Clearly (i) implies (ii). If (iii) fails, choose simple paths from $t$ to $p$ and $r$ each avoiding the opposite endpoint. Remove the last vertex of each path and let $C$ be the union of the remaining vertices. It is connected and contains $t$. The supports $C\cup\{p\}$ and $C\cup\{r\}$ admit the same two pairs of positions as in the lower bound of Theorem~\ref{thm:path}. Only $p$ and $r$ are private when both objects are active, and layer $i$ sees neither. This gives $W=3$ and $B=2$, contradicting (ii).
+
+Assume (iii). If (\ref{eq:criteria}) failed, the offending row $t$ would contain at least two objects of $Q$. Pick private rows $p,r$ for two of them. Both rows lie in $U_i$. The two connected supports give a path from $t$ to $p$ avoiding $r$ and a path from $t$ to $r$ avoiding $p$, a contradiction. Thus (i) holds.
+
+For (iii) to imply (iv), fix a layer with both parts nonempty. Each observed component has a neighbor in the missing set by connectivity. Two distinct neighbors would violate (iii) from within that component. Choose a vertex $t$ of the component and a missing vertex $v$ farthest from $t$. For every other missing vertex $u$, a shortest path from $t$ to $u$ avoids $v$. By (iii), every path from $t$ to $v$ therefore contains $u$. Once a shortest $t$--$v$ path enters the missing set it cannot leave and reenter, since an observed component attaches at just one vertex. Its final segment is chordless and contains exactly the missing vertices. Repeating the argument for each component shows that each attachment is at an end. Conversely, under (iv) a simple path from $t$ enters the missing path at a fixed end. No observed component can take it back to a different missing vertex. It therefore meets missing vertices in order, proving (iii).
+\end{proof}
+
+Condition (iii) has a useful interpretation in known graph convexities. Let $S(G)$ subdivide every edge once. By the closed-neighborhood criterion of Alc\'on et al.~\cite[Lemma~2.3]{Alcon}, (iii) is equivalent to
+\[
+ T\cap\Toll_{S(G)}(p,r)\subseteq U_i\qquad(p,r\in U_i,\ p\ne r),
+\]
+where $\Toll$ denotes the toll interval. Distinct original vertices are nonadjacent in $S(G)$. For these vertices, deleting the closed neighborhood of $r$ in $S(G)$ has the same effect on the remaining original vertices as deleting $r$ in $G$. The same holds for $p$. Subdivision matters. In a triangle, two adjacent vertices have only themselves in their toll interval, yet the third vertex can reach either while avoiding the other. All-path convexity alone allows a component to attach in the middle of the path \cite[Theorem~2.2.1]{Haponenko}. One observed leaf of a three-leaf star already exhibits the difference. On a line, (iv) says exactly that every missing set is an interval or empty, in agreement with the zero case of Theorem~\ref{thm:path}.
+
+\newpage
+\begin{remark}\label{rem:physical}
+Put $F^*(D)=\bigcap\{H:H\text{ is feasible for }D\}$. A position $v$ is compulsory exactly when some observed trace has image $\{v\}$, since otherwise $V\setminus\{v\}$ is feasible. Merging the two positions of the second layer in Example~\ref{ex:pair} gives $W=3$ and $B=2$ but $\max_D|F^*(D)|=3$.
+
+For every monotone cost, $B_c\le\max_D c(F^*(D))\le W_c$. Theorems~\ref{thm:count} and~\ref{thm:path} and Proposition~\ref{prop:pair} retain their bounds and sharpness, since their constructions are injective within each layer. The same applies to the tests using tagged maps in Section~\ref{weights} and the two-object obstruction in Theorem~\ref{thm:graph}. Remark~\ref{rem:maps} relies on a within-layer identification.
+\end{remark}
+
+\section{An application to local shifts}\label{word}
+
+A verifier knows a word $s_0,\ldots,s_{n+1}$ over an alphabet of at least two letters. The two outer letters are guards. A copy on positions $1,\ldots,n$ is correct or has used $s_{j+\epsilon}$ in place of $s_j$ on one interval of length at least $L$, for a common $\epsilon\in\{-1,1\}$. One comparison at $j$ reports only whether the copy agrees with $s_j$ there. Each comparison costs one unit. The verifier sees the original before choosing positions and must accept the exact copy and reject every visibly changed copy. Let $W(n,L)$ be the largest minimum number of comparisons over all originals.
+
+\begin{theorem}\label{thm:shift}
+Let $1\le L\le n$ and $n+2=h(L+1)+r$ with $0\le r\le L$. Then
+\[
+ W(n,L)=
+ \begin{cases}
+ n & \text{if } L\le2,\\
+ \min\{4,r+1\} & \text{if } L\ge3,\ h=1,\\
+ 4h-4+\min\{4,r\} & \text{if } L\ge3,\ h\ge2 .
+ \end{cases}
+\]
+The value is unchanged if the two guards are prescribed in advance.
+\end{theorem}
+
+\begin{proof}
+Every visible longer shift has a length-$L$ subinterval containing a discrepancy. Set $D=\{j:0\le j\le n,\ s_j\ne s_{j+1}\}$. With the guards allowed to vary, any $D$ is realized by switching between two letters at its members. The tests are $E_t=[t,t+L-1]$ for $0\le t\le n-L+1$. In the successor direction use position $j$ for boundary $j$ and omit the first row. In the predecessor direction use position $j+1$ and omit the last row. Unused endpoint images can be arbitrary. These demands are precisely the sets of discrepancies. Since each layer misses just one row, Theorem~\ref{thm:count} gives $W=B$.
+
+In each direction mark the positions forced by singleton discrepancies. Each mark has a length-$L$ interval containing no other mark of that direction, since a second mark there would be another discrepancy. Thus there is at most one mark of each direction among the first $L$ positions and one among the last $L$. Among any $L+1$ consecutive positions there are at most two of each direction, since a middle mark of three could not fit its private interval between the other two. If $h\ge2$, remove the two end blocks of size $L$. The remaining $(h-2)(L+1)+r$ positions contribute at most $4(h-2)+\min\{4,r\}$ distinct marks. If $h=1$, the end blocks cover the word and just $r-1$ positions lie beyond the first block. This gives the stated upper bounds for $L\ge3$. For $L\le2$ use $n$.
+
+To realize prescribed guards it suffices to use two letters containing them, with an even number of changes for equal guards and an odd number otherwise. For $L=1$ take all positive boundaries. For $L=2$ and $n\ge3$ take the odd boundaries in $[1,n]$. Each window starting at $1,\ldots,n-2$ is available in both directions and contains a single odd boundary, forcing its two incident positions. If $n$ is odd the last window also forces position $n$. In both constructions we may add boundary zero to adjust parity without affecting these witnesses. For $n=L=2$ take $\{0,2\}$ for equal guards and $\{1\}$ otherwise.
+
+Now let $L\ge3$ and $K=L+1$. For $n=L$, use $\{0,n\}$ for equal guards and $\{1\}$ otherwise. Both force two positions. If $h=1$ and $n>L$, use $\{1,L+1\}$, forcing $1,2,L+1$ and, if present, $L+2$.
+
+For $h\ge2$ write $D=\{q_1<\cdots<q_a\}$ with sentinels $q_0=-1,\ q_{a+1}=n+1$. Specify the gaps $z_j=q_j-q_{j-1}$ by starting with $h$ copies of $(2,K-2)$. For $r=0$ make no change. For $r=1$ increase the first gap by one, and for $r=2$ increase the first and last by one each. For $r\ge3$ increase the first gap by one and append $r-1$.
+
+The gaps sum to $n+2$, every gap is at least two, and each adjacent sum is at least $K$. Hence a length-$L$ window containing $q_j$ fits strictly between its neighbors. For interior changes it avoids both outer boundaries and forces both $q_j$ and $q_j+1$. All these pairs are disjoint. Since $2\le z_1\le L$ and $z_1+z_2\ge K$, we have $1\le q_1<L\le q_2$. Thus $E_0$ is private to $q_1$, and $E_1$ is private to it exactly when $z_1+z_2>K$. If $q_2=L$, every window starting at $t\ge1$ that contains $q_1$ also contains $q_2$, costing one position. At the other end, $2\le z_{a+1}\le L$ and $z_a+z_{a+1}\ge K$ give $q_{a-1}\le n-L<q_a\le n-1$, with the reflected rule. For $r=0,1,2$ there are $2h-1$ changes and respectively $2,1,0$ losses. For $r\ge3$ there are $2h$ changes and just one loss if $r=3$, none otherwise. This attains the upper bound.
+
+For $n>L$ add boundary zero if needed for parity. Only $E_0$ changes. If $E_1$ was private to the original first change $q_1$, both positions remain forced. Otherwise $q_1=1$ and $q_2=L$. The new trace $\{0,1\}$ on $E_0$ gives the predecessor demand $\{1,2\}$, disjoint from the other forced positions. It still costs one comparison.
+\end{proof}
+
+For $L\ge3$, a largest minimal cover of all length-$L$ windows has size $A(n,L)=\lfloor n/(L+1)\rfloor+\lfloor(n+1)/(L+1)\rfloor$ \cite[Corollary~2.3]{Olteanu}, zero if $n<L$. This is the one-direction optimum in the worst case with free guards. Indeed a minimal set hitting the nonempty demands has a private window at each point. Cut off the first $L$ positions, then blocks of $L+1$. The first block contributes at most one, each full subsequent block at most two, and any remainder at most one by the last-block bound. This gives $A(n,L)$. Conversely, use a largest minimal cover as the set of possible discrepancies. Its private windows force every point. Thus Theorem~\ref{thm:shift} gives
+\[
+ W(n,L)=A(n,L)+A(n-2,L)+\mathbf{1}_{\{n\le L+2\}}\qquad(n\ge L\ge3).
+\]
+Indeed, the four floors in the sum are $\lfloor(n+2-j)/(L+1)\rfloor$ for $1\le j\le4$. The last two vanish when $n-2<L$. Since $-(L+1)\le r-j<L+1$, exactly $\min\{4,r\}$ floors equal $h$ and the rest equal $h-1$. 
+
+For $n\ge6$, $W(n,3)=n-2$. In the word $\mathrm{AABBAABBAABB}$ with guards $\mathrm{A}$ and $\mathrm{B}$, each position from 2 to 11 can be the sole discrepancy. Center a three-position interval there and use successors at even centers and predecessors at odd centers. For the alternating word with alternating guards at the same lengths, there are no singleton discrepancies, but four comparisons are necessary and sufficient to meet every three-position window. This illustrates why (\ref{eq:wb}) takes the maxima separately. Deterministic adaptive comparisons give the same worst case, since the comparisons on the path accepting a correct copy must already hit every visible error.
+
+\section{What information do the edge labels retain?}
+
+Write $\Lambda(p,r)$ for the layers missing $p,r$ and seeing an interior point. In an irredundant interval family write $D_x$ for the private rows of $x$. If $I_x$ and $I_y$ overlap and $x$ precedes $y$ in private-row order, the set of layers in which $\{x,y\}$ occurs as a residual demand is
+\[
+ \bigcap_{p\in D_x,\ r\in D_y}\Lambda(p,r).
+\]
+Indeed, a residual layer misses all these private rows and sees a common row between every such $p,r$. Conversely, a layer in the displayed set misses both private sets and sees a row strictly between $p=\max D_x$ and $r=\min D_y$. All rows there are common to $x,y$. Their supports cover $[p,r]$, and any third interval entering it would have to cross a private endpoint to reach its own private row. The choice of $p,r$ therefore excludes any intervening row belonging to just one object.
+
+Thus the patterns of Example~\ref{ex:labels} give the same labeled residual graph for every fixed irredundant interval family, yet their optima differ for all $m\ge2$ by Corollary~\ref{cor:four}. The observing layers of the private rows carry additional information.
+
+For four layers and $m\ge3$, which observation patterns $\mathcal J$ satisfy $\gap_m(\mathcal J)=M_m$?
+
+\section*{Research process and disclosure}
+Kai Zhang set the research direction and requested successive rounds of review. OpenAI's ChatGPT developed the mathematical model, conjectures, proofs and verification code, assisted with the literature search, and drafted and revised the manuscript. Automated checks are limited to finite cases. The proofs and originality require independent scrutiny.
+
+\footnotesize
+\begin{thebibliography}{99}
+
+\bibitem{Alcon} L. Alc\'on, B. Bre\v{s}ar, T. Gologranc, M. Gutierrez, T. Kraner \v{S}umenjak, I. Peterin, A. Tepeh, Toll convexity, \textit{European J. Combin.} \textbf{46} (2015) 161--175.
+
+\bibitem{Aldridge} M. Aldridge, O. Johnson, J. Scarlett, Group testing: An information theory perspective, \textit{Found. Trends Commun. Inf. Theory} \textbf{15} (2019) 196--392.
+
+\bibitem{Carriere} M. Carri\`ere, S. Oudot, Structure and stability of the 1-dimensional Mapper, In: S. Fekete, A. Lubiw (Eds.), \textit{32nd International Symposium on Computational Geometry}, LIPIcs \textbf{51}, Schloss Dagstuhl, 2016, 25:1--25:16.
+
+\bibitem{Choi} Y. Choi, M. Ghandehari, H. L. Pham, Unavoidable subprojections in union-closed set systems of infinite breadth, \textit{European J. Combin.} \textbf{94} (2021) 103311.
+
+\bibitem{Demaine} E. D. Demaine, U. Feige, M. Hajiaghayi, M. R. Salavatipour, Combination can be hard: Approximability of the unique coverage problem, \textit{SIAM J. Comput.} \textbf{38} (2008) 1464--1483.
+
+\bibitem{Gyarfas} A. Gy\'arf\'as, J. Lehel, Covering and coloring problems for relatives of intervals, \textit{Discrete Math.} \textbf{55} (1985) 167--180.
+
+\bibitem{Haponenko} V. Haponenko, S. Kozerenko, All-path convexity: Two characterizations, general position number, and one algorithm, \textit{Discrete Math. Lett.} \textbf{13} (2024) 58--65.
+
+\bibitem{Kempner} Y. Kempner, V. E. Levit, Violator spaces vs closure spaces, \textit{European J. Combin.} \textbf{80} (2019) 203--213.
+
+\bibitem{Klemz} B. Klemz, G. Rote, Linear-time algorithms for maximum-weight induced matchings and minimum chain covers in convex bipartite graphs, \textit{Algorithmica} \textbf{84} (2022) 1064--1080.
+
+\bibitem{Moran} S. Moran, S. Snir, Efficient approximation of convex recolorings, \textit{J. Comput. System Sci.} \textbf{73} (2007) 1078--1089.
+
+\bibitem{Olteanu} A. Olteanu, O. Olteanu, On the Alexander dual of path ideals of cycle posets, \textit{Math. Slovaca} \textbf{68} (2018) 319--330.
+
+\bibitem{Vatshelle} M. Vatshelle, \textit{New Width Parameters of Graphs}, Ph.D. thesis, University of Bergen, 2012.
+
+\end{thebibliography}
+\end{document}
